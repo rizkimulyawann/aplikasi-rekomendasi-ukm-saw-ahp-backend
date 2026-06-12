@@ -1,0 +1,55 @@
+Data Penilaian
+No	Nama UKM	C1 (Max 4)	C2 (Max 3)	C3 (Max 3)	C4 (Max 3)
+1	Sanggar Seni	4	3	2	3
+2	Pramuka	3	3	1	3
+3	Mapato (Alam)	3	3	1	3
+4	SHC (Shooting)	3	2	3	2
+5	PMK (Kristen)	2	2	3	3
+6	LDK MPM	2	2	3	3
+
+Data Perhitungan (Otomatis)
+1. Matriks Keputusan (X)
+o	Kolom Nama Alternatif : Sanggar Seni, Pramuka, Mapato, dll.
+o	Angka-angka di kolom C1, C2, C3, C4 akan berubah menjadi angka kecil sesuai skala yang Anda buat (misalnya 1, 2, 3 atau 4).
+2. Matriks Ternormalisasi (R)
+Tabel kedua ini adalah hasil rumus matematika untuk menyamakan skala data (Normalisasi). Karena semua kriteria Anda bertipe Benefit (Keuntungan), sistem menggunakan rumus: R= Nilai Baris
+Nilai Maksimum Kolom
+•	Isinya: Angka desimal antara 0 sampai 1.
+•	Logikanya: Jika UKM Pramuka mendapat nilai tertinggi (misal 5) di kriteria Prestasi, maka di tabel ini nilainya akan menjadi 1.0. Jika UKM lain nilainya lebih rendah, angkanya akan di bawah 1 (misal 0.8).
+3. Bobot Preferensi (W)
+Tabel ketiga ini menampilkan Nilai Bobot Persentase kriteria yang sudah kita bahas sebelumnya.
+•	Nantinya: Angka di sini akan berisi bobot yang Anda input.
+•	Contoh: Jika C1 (Prestasi) Anda set 35%, maka di sini akan muncul 0.35.
+4. Perhitungan (V) / Nilai Preferensi
+Tabel paling bawah adalah Hasil Akhir.
+Rumusnya:   
+•	Kolom Nilai: Ini adalah Skor Akhir setiap UKM.
+o	UKM dengan nilai terbesar di kolom ini adalah Juara 1 (Rekomendasi Utama).
+o	UKM dengan nilai terkecil adalah rekomendasi terakhir.
+5. Contoh Simulasi Perhitungan (Manual)
+Mari kita hitung manual untuk UKM Sanggar Seni menggunakan data penilaian baru (Skala Max 3-4).
+A. Data Awal (Input Admin untuk Sanggar Seni):
+•	C1 (Prestasi) = 4
+•	C2 (Skill) = 3
+•	C3 (Jadwal) = 2
+•	C4 (Lingkungan) = 3
+B. Nilai Maksimum (Max) per Kolom:
+•	Max C1 = 4
+•	Max C2 = 3
+•	Max C3 = 3
+•	Max C4 = 3
+C. Langkah Normalisasi (R):
+ 
+D. Langkah Perhitungan Nilai Akhir (V):
+W1=0.542, W2=0.233, W3=0.140, W4=0.085.
+V = (0.542 X 1.0) + (0.233 X 1.0) + (0.140 X 0.67) + (0.085 X 1.0)
+Perkalian:
+•	0.542 X 1.0 = 0.542
+•	0.233 X 1.0 = 0.233
+•	0.140 X 0.67 = 0.0938
+•	0.085 X 1.0 = 0.085
+Penjumlahan:
+V = 0.542 + 0.233 + 0.0938 + 0.085 = 0.9538
+Kesimpulan:
+Nilai Akhir preferensi untuk Sanggar Seni adalah 0.9538.
+

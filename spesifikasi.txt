@@ -1,0 +1,156 @@
+1. PENJELASAN UMUM APLIKASI
+
+Aplikasi ini merupakan Sistem Pendukung Keputusan Pemilihan UKM berbasis Laravel (Backend API) dan Flutter (Mobile App Admin & User) yang bekerja secara online, terhubung ke satu basis data backend.
+
+Tujuan utama aplikasi ini:
+
+Membantu mahasiswa memilih UKM berdasarkan preferensi dan data objektif.
+
+Admin dapat memasukkan data UKM, data penilaian, data kriteria, dan bobot.
+
+Sistem otomatis menghitung rekomendasi terbaik menggunakan metode AHP (untuk bobot) dan SAW (untuk perankingan).
+
+Hasil perhitungan otomatis ditampilkan sebagai urutan rekomendasi.
+
+Aplikasi terdiri dari 2 role:
+
+User (Mahasiswa): melihat rekomendasi UKM.
+
+Admin: mengelola data UKM + melakukan input penilaian + atur bobot + melihat hasil perhitungan.
+
+Admin sepenuhnya menggunakan aplikasi mobile.
+Tidak ada halaman admin di web.
+
+Laravel hanya sebagai backend API + database.
+
+2. PENJELASAN UNTUK DEVELOPER BACKEND (LARAVEL API + DATABASE)
+a. Stack yang digunakan
+
+Laravel 10 / 11
+
+MySQL
+
+REST API
+
+Sanctum (Opsional untuk authentication)
+
+Resource/Transformer untuk API response
+
+b. Modul API yang harus dibuat
+
+Auth API
+
+Register admin
+
+Login admin
+
+Token authentication
+
+Master Data
+
+CRUD Kriteria
+
+CRUD Sub Kriteria
+
+CRUD UKM (Alternatif)
+
+Input Penilaian
+
+Admin memilih UKM dan memilih sub-kriteria untuk setiap kriteria
+
+Menyimpan nilai setiap UKM berdasarkan sub-kriteria
+
+AHP (Analytical Hierarchy Process)
+
+Input bobot tiap kriteria
+
+C1 = 0.542
+
+C2 = 0.233
+
+C3 = 0.140
+
+C4 = 0.085
+
+Validasi total bobot = 1.000
+
+Simpan ke database
+
+SAW (Simple Additive Weighting)
+Backend harus melakukan otomatis:
+
+Mengambil nilai awal (Matriks X)
+
+Normalisasi (R) dengan rumus Benefit:
+R = nilai / max(nilai kolom)
+
+Hitung skor akhir:
+V = Σ(wᵢ × rᵢ)
+
+Kembalikan ranking ke mobile
+
+API untuk tampilan mobile
+
+List UKM
+
+Detail UKM
+
+Hasil ranking SAW
+
+Riwayat perhitungan
+
+c. Struktur tabel database
+
+Minimal:
+
+kriteria (id, kode, nama, tipe, bobot)
+sub_kriteria (id, kriteria_id, nama, nilai)
+ukm (id, kode, nama)
+penilaian (id, ukm_id, kriteria_id, sub_kriteria_id, nilai)
+hasil_perhitungan (id, ukm_id, nilai_preferensi)
+
+d. Catatan penting
+
+Semua perhitungan AHP & SAW dilakukan di API, bukan di mobile.
+
+Mobile hanya menampilkan data.
+
+3. PENJELASAN UNTUK DEVELOPER MOBILE (FLUTTER)
+a. Stack yang digunakan
+
+Flutter 3
+
+State Management bebas (Riverpod/Provider/GetX/BLoC)
+
+HTTP/Dio untuk API
+
+SharedPreferences (untuk token)
+
+b. Alur pengerjaan disarankan
+
+Buat UI/UX dulu, sesuai API yang disediakan.
+
+Mock data dulu → Setelah siap baru hubungkan ke API Laravel.
+
+Pastikan mapping data sesuai struktur JSON dari backend.
+
+Fokus halaman:
+
+Login admin
+
+Dashboard
+
+Kelola UKM (CRUD)
+
+Kelola Kriteria (CRUD)
+
+Kelola Sub-Kriteria (CRUD)
+
+Input Nilai Penilaian
+
+Lihat Hasil Perhitungan SAW
+
+Halaman rekomendasi untuk mahasiswa
+
+Mobile admin dan mobile user memakai endpoint API yang sama.
+"
